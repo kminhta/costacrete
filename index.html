@@ -34,6 +34,12 @@
     }
 
     /* ── NAV ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
     nav {
       display: flex;
       align-items: center;
@@ -42,9 +48,6 @@
       height: 64px;
       background: var(--chalk);
       border-bottom: 1px solid var(--paper3);
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
 
     .n-logo { display: flex; flex-direction: column; line-height: 1; }
@@ -777,11 +780,15 @@
       display: none;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
       gap: 5px;
       background: none;
       border: none;
       cursor: pointer;
-      padding: .4rem;
+      padding: 0;
+      min-width: 44px;
+      min-height: 44px;
+      touch-action: manipulation;
       z-index: 101;
     }
     .n-burger span {
@@ -797,7 +804,7 @@
 
     .n-drawer {
       display: none;
-      position: fixed;
+      position: absolute;
       top: 64px;
       left: 0;
       right: 0;
@@ -805,7 +812,6 @@
       border-bottom: 1px solid var(--paper3);
       padding: 1.5rem 1.5rem 2rem;
       flex-direction: column;
-      z-index: 99;
     }
     .n-drawer.open { display: flex; }
     .n-drawer a {
@@ -965,6 +971,7 @@
 <body>
 
   <!-- NAV -->
+  <header class="site-header">
   <nav>
     <div class="n-logo">
       <div class="n-logo-main">Costacrete & Design</div>
@@ -978,7 +985,7 @@
       <a href="#contact">Contact</a>
     </div>
     <button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Free estimate</button>
-    <button class="n-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+    <button type="button" class="n-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" onclick="var o=document.getElementById('navDrawer').classList.toggle('open');this.classList.toggle('open',o);this.setAttribute('aria-expanded',o);">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -990,6 +997,7 @@
     <a href="#contact">Contact</a>
     <button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeNav()">Free estimate</button>
   </div>
+  </header>
 
   <!-- HERO -->
   <section class="hero">
@@ -1355,11 +1363,6 @@
       drawer.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
     }
-    burger.addEventListener('click', () => {
-      const isOpen = drawer.classList.toggle('open');
-      burger.classList.toggle('open', isOpen);
-      burger.setAttribute('aria-expanded', String(isOpen));
-    });
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
 
     // Service chip toggling
@@ -1383,5 +1386,15 @@
       this.disabled = true;
     });
 
-    // Smooth scroll for nav links
-    document.querySelectorAll('a[href^="#"]').forEach(a 
+    // Smooth scroll for nav links — use replaceState so back button exits page, not cycles sections
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        closeNav();
+        target.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+  </script> 
