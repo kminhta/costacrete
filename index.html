@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Costacrete & Design LLC — Concrete & Home Improvement, East Lyme CT</title>
+  <meta name="description" content="Expert flat work, sidewalks, foundations & decorative concrete. Serving East Lyme, CT and surrounding areas. Free estimates · Licensed & insured.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1C1A1A;
+      --ink2: #2E2828;
+      --ink3: #4A4242;
+      --paper: #F2EEF0;
+      --paper2: #E8E0E4;
+      --paper3: #D9CDD3;
+      --ore: #800020;
+      --ore2: #5C0016;
+      --ore-pale: #F5E8EC;
+      --chalk: #FDFBFC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--chalk);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: var(--chalk);
+      border-bottom: 1px solid var(--paper3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .n-logo { display: flex; flex-direction: column; line-height: 1; }
+    .n-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: .12em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .n-logo-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: .55rem;
+      letter-spacing: .25em;
+      color: var(--ink3);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .n-links { display: flex; gap: 2.5rem; }
+    .n-links a {
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .n-links a:hover { color: var(--ore); }
+
+    .n-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      padding: .55rem 1.4rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .n-cta:hover { background: var(--ore); }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 580px;
+    }
+
+    .hero-l {
+      background: var(--ink);
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background-image:
+        repeating-linear-gradient(175deg, transparent, transparent 60px, rgba(255,255,255,1) 60px, rgba(255,255,255,1) 61px),
+        repeating-linear-gradient(85deg, transparent, transparent 90px, rgba(255,255,255,1) 90px, rgba(255,255,255,1) 91px);
+    }
+
+    .hero-top { position: relative; z-index: 1; }
+    .hero-bottom { position: relative; z-index: 1; }
+
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--ore);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 4rem;
+      line-height: 1.05;
+      color: var(--paper);
+      letter-spacing: -.01em;
+    }
+    h1 strong { font-weight: 600; display: block; }
+    h1 em { font-style: italic; color: var(--ore); font-weight: 300; }
+
+    .hero-desc {
+      font-size: .88rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(255,255,255,.55);
+      max-width: 420px;
+      margin-bottom: 2rem;
+      border-left: 2px solid var(--ore);
+      padding-left: 1rem;
+    }
+
+    .hero-acts { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--ore);
+      color: var(--chalk);
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      padding: .75rem 1.75rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--ore2); }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,.55);
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.2);
+      padding: .7rem 1.5rem;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.4); }
+    .btn-ghost svg { width: 13px; height: 13px; stroke: var(--ore); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── HERO FORM ── */
+    .hero-r {
+      background: var(--paper);
+      padding: 3.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ore);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .form-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--ore);
+    }
+
+    .form-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.65rem;
+      color: var(--ink);
+      margin-bottom: .2rem;
+    }
+    .form-note {
+      font-size: .78rem;
+      font-weight: 300;
+      color: var(--ink3);
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+    }
+
+    .field { margin-bottom: 1rem; }
+    .field label {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      display: block;
+      margin-bottom: .4rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--chalk);
+      border: 1px solid var(--paper3);
+      padding: .65rem 1rem;
+      font-size: .88rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .field input:focus, .field select:focus { border-color: var(--ore); }
+    .field input::placeholder { color: var(--ink3); opacity: .5; }
+
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .svc-chip {
+      padding: .45rem .75rem;
+      border: 1px solid var(--paper3);
+      font-size: .72rem;
+      font-weight: 400;
+      cursor: pointer;
+      background: var(--chalk);
+      color: var(--ink3);
+      transition: all .15s;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      user-select: none;
+    }
+    .svc-chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .svc-chip:hover:not(.on) { border-color: var(--ore); color: var(--ore); }
+
+    .form-submit {
+      width: 100%;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border: none;
+      padding: .9rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background .2s;
+    }
+    .form-submit:hover { background: var(--ore); }
+
+    .form-privacy {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      opacity: .5;
+      text-align: center;
+      margin-top: .65rem;
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust {
+      background: var(--ore);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .trust-item {
+      flex: 1;
+      max-width: 200px;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--chalk);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .trust-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .55rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      line-height: 1.5;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--ink);
+      overflow: hidden;
+      padding: .9rem 0;
+      border-top: 1px solid var(--ink2);
+      border-bottom: 1px solid var(--ink2);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.3);
+      padding: 0 2.5rem;
+      white-space: nowrap;
+      letter-spacing: .04em;
+    }
+    .marquee-dot { color: var(--ore); font-style: normal; }
+
+    /* ── SERVICES ── */
+    .svcs { background: var(--chalk); padding: 5rem 3rem; }
+
+    .kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ore);
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .kicker::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--ore);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 2rem;
+    }
+    .sh-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.4rem;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+    .sh-desc {
+      font-size: .82rem;
+      font-weight: 300;
+      color: var(--ink3);
+      max-width: 280px;
+      text-align: right;
+      line-height: 1.75;
+    }
+
+    .svc-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--paper3);
+    }
+    .svc-item {
+      background: var(--chalk);
+      padding: 2rem 1.5rem;
+      transition: background .25s;
+      cursor: default;
+    }
+    .svc-item:hover { background: var(--paper); }
+    .svc-item-n {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .14em;
+      color: var(--ore);
+      margin-bottom: 1.25rem;
+      opacity: .7;
+    }
+    .svc-item-icon { margin-bottom: 1rem; }
+    .svc-item-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .svc-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: .6rem;
+      letter-spacing: .02em;
+    }
+    .svc-item p {
+      font-size: .78rem;
+      font-weight: 300;
+      color: var(--ink3);
+      line-height: 1.75;
+    }
+    .svc-arrow {
+      margin-top: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ore);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .svc-item:hover .svc-arrow { opacity: 1; }
+
+    /* ── WORK + REVIEWS ── */
+    .work-proof {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+    }
+    .work-side {
+      padding: 4rem 3rem;
+      border-right: 1px solid var(--paper3);
+    }
+    .proof-side { padding: 4rem 3rem; }
+
+    .sub-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: var(--ink);
+      margin-bottom: 2rem;
+      margin-top: .3rem;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--paper3);
+    }
+    .project {
+      background: var(--paper);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: background .2s;
+      cursor: pointer;
+    }
+    .project:hover { background: var(--chalk); }
+    .proj-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      color: var(--ore);
+      opacity: .6;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .proj-title {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: .2rem;
+    }
+    .proj-detail {
+      font-size: .75rem;
+      font-weight: 300;
+      color: var(--ink3);
+      line-height: 1.5;
+    }
+    .proj-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: .55rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--ore-pale);
+      color: var(--ore2);
+      padding: .2rem .6rem;
+      margin-top: .4rem;
+    }
+
+    .rating-display {
+      display: flex;
+      align-items: baseline;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .rd-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 3.5rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .rd-stars { color: var(--ore); font-size: 1rem; letter-spacing: 2px; }
+    .rd-count {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-top: .25rem;
+    }
+
+    .bars { display: flex; flex-direction: column; gap: 5px; margin-bottom: 2rem; }
+    .bar-row { display: flex; align-items: center; gap: 8px; }
+    .bar-l {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      color: var(--ink3);
+      width: 8px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .bar-t { flex: 1; height: 4px; background: var(--paper3); }
+    .bar-f { height: 100%; background: var(--ore); }
+
+    .reviews-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .rev { padding-top: 1.25rem; border-top: 1px solid var(--paper3); }
+    .rev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .35rem;
+    }
+    .rev-name { font-size: .82rem; font-weight: 500; color: var(--ink); }
+    .rev-stars { color: var(--ore); font-size: .8rem; letter-spacing: 1px; }
+    .rev-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: .98rem;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    /* ── PROCESS ── */
+    .process {
+      background: var(--ink2);
+      padding: 5rem 3rem;
+    }
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--ink3);
+      margin-top: 3rem;
+    }
+    .proc-step { background: var(--ink2); padding: 2.5rem 2rem; }
+    .ps-n {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .18em;
+      color: rgba(255,255,255,.2);
+      margin-bottom: 1.5rem;
+    }
+    .ps-icon { margin-bottom: 1.25rem; }
+    .ps-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--ore);
+      fill: none;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ps-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--paper);
+      margin-bottom: .5rem;
+    }
+    .ps-body {
+      font-size: .78rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.4);
+      line-height: 1.75;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pullquote {
+      background: var(--paper2);
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pq-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: var(--ore);
+      opacity: .15;
+      line-height: .7;
+      position: absolute;
+      top: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .pq-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.8rem;
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .pq-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--ore);
+      padding: 4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .fc-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.2rem;
+      color: var(--chalk);
+      letter-spacing: .01em;
+      margin-bottom: .3rem;
+    }
+    .fc-left p {
+      font-size: .82rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.7);
+    }
+    .fc-btns { display: flex; gap: .85rem; align-items: center; flex-wrap: wrap; }
+    .btn-chalk {
+      background: var(--chalk);
+      color: var(--ore2);
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      padding: .85rem 1.75rem;
+      cursor: pointer;
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+    .btn-chalk:hover { opacity: .88; }
+    .btn-ghost-chalk {
+      background: transparent;
+      color: rgba(255,255,255,.8);
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: .8rem 1.5rem;
+      cursor: pointer;
+      transition: border-color .2s;
+      white-space: nowrap;
+    }
+    .btn-ghost-chalk:hover { border-color: rgba(255,255,255,.8); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .f-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--paper);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .f-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .f-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .f-links a:hover { color: var(--ore); }
+    .f-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.2);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .n-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-l { padding: 3rem 1.5rem; min-height: 420px; }
+      h1 { font-size: 2.8rem; }
+      .hero-r { padding: 2.5rem 1.5rem; }
+      .trust { flex-wrap: wrap; }
+      .trust-item { max-width: none; flex: 0 0 50%; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .svcs { padding: 3rem 1.5rem; }
+      .svc-grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .sh-desc { text-align: left; max-width: 100%; }
+      .work-proof { grid-template-columns: 1fr; }
+      .work-side { border-right: none; border-bottom: 1px solid var(--paper3); padding: 3rem 1.5rem; }
+      .proof-side { padding: 3rem 1.5rem; }
+      .proc-grid { grid-template-columns: repeat(2, 1fr); }
+      .process { padding: 3rem 1.5rem; }
+      .final-cta { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2.2rem; }
+      .svc-grid-5 { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+    }
+    /* ── ABOUT ── */
+    .about {
+      background: var(--chalk);
+      padding: 5rem 3rem;
+      border-top: 1px solid var(--paper3);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-photo {
+      background: var(--paper2);
+      aspect-ratio: 4/5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      border: 1px solid var(--paper3);
+    }
+    .about-photo svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--paper3);
+      fill: none;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .about-photo-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--paper3);
+    }
+    .about-content { padding-top: .5rem; }
+    .about-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2rem;
+      color: var(--ink);
+      margin-top: .4rem;
+      margin-bottom: .25rem;
+    }
+    .about-role {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ore);
+      margin-bottom: 1.75rem;
+    }
+    .about-bio {
+      font-size: .88rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--ink3);
+      margin-bottom: 2rem;
+    }
+    .about-bio p + p { margin-top: 1rem; }
+    .about-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--paper3);
+      margin-bottom: 2rem;
+    }
+    .cred-row {
+      background: var(--chalk);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .85rem 1rem;
+      gap: 1rem;
+    }
+    .cred-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      flex-shrink: 0;
+    }
+    .cred-value {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+    }
+    .cred-value.placeholder {
+      font-style: italic;
+      color: var(--ink3);
+      font-weight: 300;
+      opacity: .7;
+    }
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-photo { aspect-ratio: 3/2; }
+      .about { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="n-logo">
+      <div class="n-logo-main">Costacrete & Design</div>
+      <div class="n-logo-sub">Est. — East Lyme, Connecticut</div>
+    </div>
+    <div class="n-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Free estimate</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-l">
+      <div class="hero-lines"></div>
+      <div class="hero-top">
+        <div class="hero-label">Concrete · Design · Home improvement · East Lyme, CT</div>
+        <h1>Work that<br>holds.<br><em>Craft that</em><br><strong>shows.</strong></h1>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-desc">Flat work, foundations, sidewalks, and custom decorative finishes — built with the kind of care that outlasts the contractor who poured it.</p>
+        <div class="hero-acts">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a free estimate</button>
+          <a href="tel:8604488237" class="btn-ghost">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.63 2.18 2 2 0 012.61 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.59a16 16 0 006.5 6.5l.96-.96a2 2 0 012.11-.45c.907.34 1.85.574 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (860) 448-8237
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTIMATE FORM -->
+    <div class="hero-r" id="contact">
+      <div class="form-kicker">Get a quote</div>
+      <div class="form-heading">Free estimate,<br>no obligation</div>
+      <div class="form-note">We respond within 2 hours — usually faster.</div>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="(207) 555-0100" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label>What do you need?</label>
+        <div class="service-grid" id="chips">
+          <div class="svc-chip on">Driveway</div>
+          <div class="svc-chip">Patio / flat work</div>
+          <div class="svc-chip">Foundation</div>
+          <div class="svc-chip">Sidewalk</div>
+          <div class="svc-chip">Home improvement</div>
+          <div class="svc-chip">Not sure yet</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="zip">Zip code</label>
+        <input type="text" id="zip" name="zip" placeholder="04562" style="max-width: 110px;" maxlength="5" inputmode="numeric">
+      </div>
+      <button class="form-submit" id="submitBtn">Send my request</button>
+      <div class="form-privacy">No spam. Your info stays with us.</div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="trust-item">
+      <div><div class="trust-num">??+</div><div class="trust-label">Years in<br>the trade</div></div>
+    </div>
+    <div class="trust-item">
+      <div><div class="trust-num">??+</div><div class="trust-label">Projects<br>completed</div></div>
+    </div>
+    <div class="trust-item">
+      <div><div class="trust-num">?.?</div><div class="trust-label">Google stars<br>— reviews</div></div>
+    </div>
+    <div class="trust-item">
+      <div><div class="trust-num">100%</div><div class="trust-label">Licensed<br>& insured</div></div>
+    </div>
+    <div class="trust-item">
+      <div><div class="trust-num">&lt;2hr</div><div class="trust-label">Estimate<br>response</div></div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Flat work <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Foundation pours <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Stamped concrete <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Sidewalks & walkways <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Decorative finishes <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Home improvement <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Exposed aggregate <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Driveways <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Garage floors <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Pool decks <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Flat work <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Foundation pours <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Stamped concrete <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Sidewalks & walkways <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Decorative finishes <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Home improvement <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Exposed aggregate <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Driveways <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Garage floors <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Pool decks <span class="marquee-dot">·</span></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="svcs" id="services">
+    <div class="section-head">
+      <div>
+        <div class="kicker">What we do</div>
+        <div class="sh-title">The full scope</div>
+      </div>
+      <div class="sh-desc">From basic pours to bespoke finishes — everything under one crew, one relationship, one standard of work.</div>
+    </div>
+    <div class="svc-grid-5">
+      <div class="svc-item">
+        <div class="svc-item-n">01 —</div>
+        <div class="svc-item-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4"/><path d="M4 16V10l8-5 8 5v6"/></svg>
+        </div>
+        <h3>Flat work</h3>
+        <p>Driveways, patios, garage slabs. Poured level, finished smooth, built for decades of New England winters.</p>
+        <div class="svc-arrow">Learn more →</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-item-n">02 —</div>
+        <div class="svc-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9 21v-5h6v5"/></svg>
+        </div>
+        <h3>Foundations</h3>
+        <p>New builds, additions, and repairs. We get the groundwork right so everything above it stands strong.</p>
+        <div class="svc-arrow">Learn more →</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-item-n">03 —</div>
+        <div class="svc-item-icon">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="12" x2="7" y2="4"/><line x1="21" y1="12" x2="17" y2="4"/></svg>
+        </div>
+        <h3>Sidewalks</h3>
+        <p>Code-compliant walks, decorative paths, front entries. Functional and finished with intent.</p>
+        <div class="svc-arrow">Learn more →</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-item-n">04 —</div>
+        <div class="svc-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Design finishes</h3>
+        <p>Stamped patterns, acid staining, exposed aggregate. Concrete as a genuine design material.</p>
+        <div class="svc-arrow">Learn more →</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-item-n">05 —</div>
+        <div class="svc-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Home improvement</h3>
+        <p>General repairs and upgrades. The same reliable crew for everything on your list.</p>
+        <div class="svc-arrow">Learn more →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK + REVIEWS -->
+  <section class="work-proof" id="work">
+    <div class="work-side">
+      <div class="kicker">Recent projects</div>
+      <div class="sub-title">Selected work</div>
+      <div class="project-list">
+        <div class="project">
+          <div class="proj-num">001</div>
+          <div>
+            <div class="proj-title">[Client / Project Name]</div>
+            <div class="proj-detail">[Description of work completed — sq ft, finish type, location]</div>
+            <div class="proj-tag">[Service type]</div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="proj-num">002</div>
+          <div>
+            <div class="proj-title">[Client / Project Name]</div>
+            <div class="proj-detail">[Description of work completed — sq ft, finish type, location]</div>
+            <div class="proj-tag">[Service type]</div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="proj-num">003</div>
+          <div>
+            <div class="proj-title">[Client / Project Name]</div>
+            <div class="proj-detail">[Description of work completed — sq ft, finish type, location]</div>
+            <div class="proj-tag">[Service type]</div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="proj-num">004</div>
+          <div>
+            <div class="proj-title">[Client / Project Name]</div>
+            <div class="proj-detail">[Description of work completed — sq ft, finish type, location]</div>
+            <div class="proj-tag">[Service type]</div>
+          </div>
+        </div>
+        <div class="project">
+          <div class="proj-num">005</div>
+          <div>
+            <div class="proj-title">[Client / Project Name]</div>
+            <div class="proj-detail">[Description of work completed — sq ft, finish type, location]</div>
+            <div class="proj-tag">[Service type]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-side">
+      <div class="kicker">Client reviews</div>
+      <div class="sub-title">What people say</div>
+      <div class="rating-display">
+        <div class="rd-score">—</div>
+        <div>
+          <div class="rd-stars">☆☆☆☆☆</div>
+          <div class="rd-count">Your Google reviews will appear here</div>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><div class="bar-l">5</div><div class="bar-t"><div class="bar-f" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="bar-l">4</div><div class="bar-t"><div class="bar-f" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="bar-l">3</div><div class="bar-t"><div class="bar-f" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="bar-l">2</div><div class="bar-t"><div class="bar-f" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="bar-l">1</div><div class="bar-t"><div class="bar-f" style="width:0%"></div></div></div>
+      </div>
+      <div class="reviews-list">
+        <div class="rev">
+          <div class="rev-top"><div class="rev-name">[Customer Name] — [Town, CT]</div><div class="rev-stars">★★★★★</div></div>
+          <div class="rev-body">"[Your first Google review will go here. Ask a happy customer to leave one and it'll populate this section.]"</div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div class="rev-name">[Customer Name] — [Town, CT]</div><div class="rev-stars">★★★★★</div></div>
+          <div class="rev-body">"[Second review placeholder — the more reviews you collect, the stronger this section becomes.]"</div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div class="rev-name">[Customer Name] — [Town, CT]</div><div class="rev-stars">★★★★★</div></div>
+          <div class="rev-body">"[Third review placeholder — after every job, send a quick text asking for a Google review.]"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="kicker" style="color: rgba(196,88,26,.7);">How it works</div>
+    <div class="sh-title" style="color: var(--paper); margin-top: .3rem;">Simple from first call to final pour</div>
+    <div class="proc-grid">
+      <div class="proc-step">
+        <div class="ps-n">Step 01</div>
+        <div class="ps-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.63 2.18 2 2 0 012.61 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.59a16 16 0 006.5 6.5l.96-.96a2 2 0 012.11-.45c.907.34 1.85.574 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="ps-title">You reach out</div>
+        <p class="ps-body">Fill out the form or call us. We respond same day — usually within two hours.</p>
+      </div>
+      <div class="proc-step">
+        <div class="ps-n">Step 02</div>
+        <div class="ps-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="ps-title">Site visit</div>
+        <p class="ps-body">We come out, walk the project with you, and give a clear written quote. No vague estimates.</p>
+      </div>
+      <div class="proc-step">
+        <div class="ps-n">Step 03</div>
+        <div class="ps-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="ps-title">We get to work</div>
+        <p class="ps-body">Scheduled on your timeline. Our crew shows up when we say we will, every time.</p>
+      </div>
+      <div class="proc-step">
+        <div class="ps-n">Step 04</div>
+        <div class="ps-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="ps-title">You approve, we invoice</div>
+        <p class="ps-body">Walkthrough together before we call it done. Pay by card, bank transfer, or financing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-photo">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <div class="about-photo-label">Photo goes here</div>
+      </div>
+      <div class="about-content">
+        <div class="kicker">The person behind the work</div>
+        <div class="about-name">[Owner Name]</div>
+        <div class="about-role">Owner &amp; Operator · Costacrete &amp; Design LLC</div>
+        <div class="about-bio">
+          <p>[Write 2–3 sentences about your background here. How long have you been doing concrete work? Where did you learn the trade? What drove you to start your own company?]</p>
+          <p>[Add anything personal that builds trust — are you local to the area? Do you take pride in showing up on time? Do you treat every job like it's your own property? That kind of thing resonates with homeowners.]</p>
+        </div>
+        <div class="about-creds">
+          <div class="cred-row">
+            <div class="cred-label">CT HIC Registration</div>
+            <div class="cred-value placeholder">[HIC-XXXXXXX — add when confirmed]</div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-label">CT License type</div>
+            <div class="cred-value placeholder">[Home Improvement Contractor / New Home Construction]</div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-label">Insured</div>
+            <div class="cred-value">General liability · Workers' comp</div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-label">Service area</div>
+            <div class="cred-value">East Lyme, Niantic, Waterford, New London &amp; surrounding CT towns</div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-label">In business since</div>
+            <div class="cred-value placeholder">[Year]</div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Work with me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="pullquote">
+    <div class="pq-mark">"</div>
+    <div class="pq-body">[Your best customer quote goes here. After your next job, ask the homeowner for a one-sentence review and drop it in.]</div>
+    <div class="pq-attr">— [Customer Name] &nbsp;·&nbsp; [Town], CT</div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="fc-left">
+      <h2>Ready to get started?</h2>
+      <p>Free estimates · Fast response · Licensed & insured · Serving East Lyme, CT and surrounding areas</p>
+    </div>
+    <div class="fc-btns">
+      <button class="btn-chalk" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a free estimate</button>
+      <a href="tel:8604488237" class="btn-ghost-chalk" style="text-decoration:none">(860) 448-8237</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-logo">Costacrete & Design LLC</div>
+    <div class="f-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="/cdn-cgi/l/email-protection#c0a3a3a3afaea3b2a5b4a5a3b4acaca380a7ada1a9aceea3afad"><span class="__cf_email__" data-cfemail="c4a7a7a7abaaa7b6a1b0a1a7b0a8a8a784a3a9a5ada8eaa7aba9">[email&#160;protected]</span></a>
+      <a href="tel:8604488237">(860) 448-8237</a>
+    </div>
+    <div class="f-copy">297 Flanders Rd, East Lyme, CT 06333 &nbsp;·&nbsp; CT HIC Reg. [#TBD] &nbsp;·&nbsp; © 2026 Costacrete & Design LLC</div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Service chip toggling
+    document.querySelectorAll('.svc-chip').forEach(chip => {
+      chip.addEventListener('click', () => chip.classList.toggle('on'));
+    });
+
+    // Form submission (shows confirmation — replace with real backend later)
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const selected = [...document.querySelectorAll('.svc-chip.on')].map(c => c.textContent).join(', ');
+
+      if (!name || !phone) {
+        alert('Please enter your name and phone number.');
+        return;
+      }
+
+      this.textContent = 'Request sent — we\'ll be in touch!';
+      this.style.background = '#3B6D11';
+      this.disabled = true;
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a 
