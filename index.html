@@ -772,9 +772,66 @@
     }
 
     /* ── RESPONSIVE ── */
+    /* ── HAMBURGER / MOBILE NAV ── */
+    .n-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: .4rem;
+      z-index: 101;
+    }
+    .n-burger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform .25s, opacity .25s;
+    }
+    .n-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .n-burger.open span:nth-child(2) { opacity: 0; }
+    .n-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .n-drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--chalk);
+      border-bottom: 1px solid var(--paper3);
+      padding: 1.5rem 1.5rem 2rem;
+      flex-direction: column;
+      z-index: 99;
+    }
+    .n-drawer.open { display: flex; }
+    .n-drawer a {
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      text-decoration: none;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--paper2);
+      transition: color .2s;
+    }
+    .n-drawer a:hover { color: var(--ore); }
+    .n-drawer .n-cta {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: .9rem 1.4rem;
+      text-align: center;
+    }
+
     @media (max-width: 900px) {
       nav { padding: 0 1.5rem; }
       .n-links { display: none; }
+      nav > .n-cta { display: none; }
+      .n-burger { display: flex; }
       .hero { grid-template-columns: 1fr; }
       .hero-l { padding: 3rem 1.5rem; min-height: 420px; }
       h1 { font-size: 2.8rem; }
@@ -921,7 +978,18 @@
       <a href="#contact">Contact</a>
     </div>
     <button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Free estimate</button>
+    <button class="n-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <div class="n-drawer" id="navDrawer">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+    <button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeNav()">Free estimate</button>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
@@ -1279,6 +1347,21 @@
   </footer>
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Hamburger menu
+    const burger = document.getElementById('navBurger');
+    const drawer = document.getElementById('navDrawer');
+    function closeNav() {
+      burger.classList.remove('open');
+      drawer.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    burger.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      burger.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', String(isOpen));
+    });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
     // Service chip toggling
     document.querySelectorAll('.svc-chip').forEach(chip => {
       chip.addEventListener('click', () => chip.classList.toggle('on'));
